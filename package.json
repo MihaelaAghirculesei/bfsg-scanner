@@ -54,7 +54,7 @@
     "prepublishOnly": "npm run verify && npm run build"
   },
   "dependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "axe-core": "4.14.1",
     "fast-xml-parser": "5.12.1",
     "playwright": "1.65.1",
@@ -62,13 +62,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@types/node": "24.19.2",
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "24.19.4",
     "ajv": "8.20.0",
     "rimraf": "6.1.4",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "minimatch": "^11.0.1"
