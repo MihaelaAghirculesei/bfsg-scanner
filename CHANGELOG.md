@@ -6,6 +6,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `@axe-core/playwright` 4.14.0 → 4.14.1: scans no longer hang on frames that
+  cannot run scripts (for example sandboxed iframes); such frames are skipped.
+  Dev: `@biomejs/biome` 2.6.8 → 2.6.9, `@types/node` 24.19.2 → 24.19.4,
+  `vitest` 5.1.1 → 5.1.2.
+
 ## [0.4.3] - 2026-11-24
 
 ### Changed
