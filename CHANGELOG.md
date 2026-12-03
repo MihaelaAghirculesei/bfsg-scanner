@@ -6,6 +6,16 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Development only: `minimatch` 11.0.5 → 11.0.10 and `glob` 14.0.4 → 14.0.7
+  clear one high and three medium advisories
+  ([GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw),
+  [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75),
+  [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4),
+  [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)).
+  Neither package ships with the published package.
+
 ### Fixed
 
 - `@axe-core/playwright` 4.14.0 → 4.14.1: scans no longer hang on frames that
