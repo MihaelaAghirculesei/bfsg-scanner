@@ -11,7 +11,7 @@ function readFixture(name: string): string {
 }
 
 describe('parseSitemapXml', () => {
-  it('extracts every <loc> from a real urlset (anthropic.com/sitemap.xml, trimmed)', () => {
+  it('extracts every <loc> from a real urlset (w3.org/WAI/sitemap.xml, trimmed)', () => {
     const doc = parseSitemapXml(readFixture('urlset.xml'));
 
     expect(doc.kind).toBe('urlset');
@@ -19,8 +19,8 @@ describe('parseSitemapXml', () => {
       throw new Error('expected a urlset');
     }
     expect(doc.urls).toHaveLength(12);
-    expect(doc.urls[0]).toBe('https://www.anthropic.com/');
-    expect(doc.urls.every((url) => url.startsWith('https://www.anthropic.com/'))).toBe(true);
+    expect(doc.urls[0]).toBe('https://www.w3.org/WAI/roles/designers/');
+    expect(doc.urls.every((url) => url.startsWith('https://www.w3.org/WAI/'))).toBe(true);
   });
 
   it('ignores <image:image> extensions nested under <url> (github.blog/post-sitemap.xml, trimmed)', () => {
