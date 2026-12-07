@@ -39,6 +39,9 @@ Requires **Node.js ≥ 22**.
 [open the rendered report](https://mihaelaaghirculesei.github.io/bfsg-scanner/) ·
 [HTML](./examples/report.html) · [JSON](./examples/report.json) · [PDF](./examples/report.pdf)</sub>
 
+**Case study:** [aghirculesei.de/case-study/bfsg-scanner](https://aghirculesei.de/case-study/bfsg-scanner/) —
+the problem, the design decisions and the results, on my portfolio.
+
 ## What it does
 
 1. **Discovers** the pages of a site — `sitemap.xml` first, then a
