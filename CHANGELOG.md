@@ -6,6 +6,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Dependency bump: `playwright` 1.65.1 → 1.65.2. Dev: `@biomejs/biome` 2.6.9 →
+  2.6.10.
+
 ## [0.4.4] - 2026-12-04
 
 ### Security
