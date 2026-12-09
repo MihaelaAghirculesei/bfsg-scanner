@@ -1,0 +1,18 @@
+# Config behind the example report in this folder.
+#
+# Scans the five "before" pages of the W3C WAI Before/After Demonstration.
+# The crawl starts on the demo's home page and is breadth-first, so the
+# exclusions below only need to skip the links that appear before the four
+# sibling pages (news, tickets, survey, template) on that page.
+
+baseUrl: "https://www.w3.org/WAI/demos/bad/before/home.html"
+maxPages: 5
+excludePaths:
+  - "/"
+  - "/WAI/"
+  - "/WAI/demos/bad/Overview.html"
+  - "/WAI/demos/bad/after"
+  - "/WAI/demos/bad/before/annotated"
+  - "/WAI/demos/bad/before/reports"
+outputDir: examples
+reportLanguage: en
