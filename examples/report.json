@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-09-01T08:51:28.239Z",
+  "generatedAt": "2026-12-09T05:20:58.579Z",
   "tool": {
     "name": "bfsg-scanner",
-    "version": "0.1.0"
+    "version": "0.4.4"
   },
   "target": {
-    "baseUrl": "https://www.w3.org/WAI/demos/bad/before/",
+    "baseUrl": "https://www.w3.org/WAI/demos/bad/before/home.html",
     "wcagTags": [
       "wcag2a",
       "wcag2aa",
+      "wcag21a",
       "wcag21aa"
     ],
     "failOn": "serious"
@@ -68,7 +69,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -111,7 +112,7 @@
           "impact": "serious",
           "description": "Ensure every HTML document has a lang attribute",
           "help": "<html> element must have a lang attribute",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
           "nodes": [
             {
               "target": [
@@ -150,7 +151,7 @@
           "impact": "critical",
           "description": "Ensure <img> elements have alternative text or a role of none or presentation",
           "help": "Images must have alternative text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
           "nodes": [
             {
               "target": [
@@ -414,7 +415,7 @@
           "impact": "serious",
           "description": "Ensure links have discernible text",
           "help": "Links must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -496,7 +497,7 @@
           "impact": "critical",
           "description": "Ensure select element has an accessible name",
           "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/select-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -534,7 +535,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -583,7 +584,7 @@
           "impact": "serious",
           "description": "Ensure every HTML document has a lang attribute",
           "help": "<html> element must have a lang attribute",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
           "nodes": [
             {
               "target": [
@@ -622,7 +623,7 @@
           "impact": "critical",
           "description": "Ensure <img> elements have alternative text or a role of none or presentation",
           "help": "Images must have alternative text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
           "nodes": [
             {
               "target": [
@@ -928,7 +929,7 @@
           "impact": "serious",
           "description": "Ensure links have discernible text",
           "help": "Links must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -989,7 +990,7 @@
           "impact": "critical",
           "description": "Ensure select element has an accessible name",
           "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/select-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1027,7 +1028,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1076,7 +1077,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1161,7 +1162,7 @@
           "impact": "serious",
           "description": "Ensure every HTML document has a lang attribute",
           "help": "<html> element must have a lang attribute",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1200,7 +1201,7 @@
           "impact": "critical",
           "description": "Ensure <img> elements have alternative text or a role of none or presentation",
           "help": "Images must have alternative text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1415,7 +1416,7 @@
           "impact": "serious",
           "description": "Ensure links have discernible text",
           "help": "Links must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1476,7 +1477,7 @@
           "impact": "critical",
           "description": "Ensure select element has an accessible name",
           "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/select-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1514,7 +1515,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1532,7 +1533,7 @@
             },
             {
               "target": [
-                "font[color=\"41545D\"] > font[face=\"verdana\"]"
+                "font[face=\"verdana\"]"
               ],
               "html": "<font face=\"verdana\">Concession</font>",
               "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
@@ -1570,7 +1571,7 @@
           "impact": "serious",
           "description": "Ensure every HTML document has a lang attribute",
           "help": "<html> element must have a lang attribute",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1609,7 +1610,7 @@
           "impact": "critical",
           "description": "Ensure <img> elements have alternative text or a role of none or presentation",
           "help": "Images must have alternative text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1808,7 +1809,7 @@
           "impact": "critical",
           "description": "Ensure every form element has a label",
           "help": "Form elements must have labels",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1918,7 +1919,7 @@
           "impact": "serious",
           "description": "Ensure links have discernible text",
           "help": "Links must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -1979,7 +1980,7 @@
           "impact": "critical",
           "description": "Ensure select element has an accessible name",
           "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/select-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2024,7 +2025,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2073,7 +2074,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2116,7 +2117,7 @@
           "impact": "serious",
           "description": "Ensure every HTML document has a lang attribute",
           "help": "<html> element must have a lang attribute",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/html-has-lang?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2155,7 +2156,7 @@
           "impact": "critical",
           "description": "Ensure <img> elements have alternative text or a role of none or presentation",
           "help": "Images must have alternative text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2384,7 +2385,7 @@
           "impact": "serious",
           "description": "Ensure links have discernible text",
           "help": "Links must have discernible text",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2445,7 +2446,7 @@
           "impact": "critical",
           "description": "Ensure select element has an accessible name",
           "help": "Select element must have an accessible name",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/select-name?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=playwright",
           "nodes": [
             {
               "target": [
@@ -2483,7 +2484,7 @@
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": [
             {
               "target": [
