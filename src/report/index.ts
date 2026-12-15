@@ -1,3 +1,5 @@
+export type { Annotation, AnnotationLevel } from './annotations.js';
+export { annotationsFor, formatAnnotation, MAX_ANNOTATIONS_PER_LEVEL } from './annotations.js';
 export type { BuildReportOptions } from './build.js';
 export { buildReport } from './build.js';
 export type { Clauses } from './clauses.js';

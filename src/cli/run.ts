@@ -3,7 +3,9 @@ import { type Browser, chromium } from 'playwright';
 import { type Config, ConfigError, loadConfig, parseConfig } from '../config/index.js';
 import { discoverSite } from '../discovery/index.js';
 import {
+  annotationsFor,
   buildReport,
+  formatAnnotation,
   renderHtmlReport,
   renderPdfReport,
   writeHtmlReport,
@@ -37,6 +39,9 @@ Options:
                              rewritten onto the url's origin (default: none).
   -h, --help                Show this help and exit.
   -V, --version              Print the version and exit.
+
+In GitHub Actions (GITHUB_ACTIONS=true) the findings are also printed as
+annotations, shown on the run summary and in the pull request's checks.
 
 Exit codes:
   0  scan completed, nothing at or above the fail-on threshold
@@ -157,7 +162,15 @@ function resolveConfig(cli: CliArgs): Config {
  * for "violations found": a CI log would read a broken runner as an
  * inaccessible site.
  */
-export async function run(argv: readonly string[], deps: ScanDeps = {}): Promise<number> {
+export interface RunDeps extends ScanDeps {
+  /**
+   * The environment to read `GITHUB_ACTIONS` from. Defaults to
+   * `process.env`; tests pass their own so the host CI does not leak in.
+   */
+  readonly env?: Readonly<Record<string, string | undefined>>;
+}
+
+export async function run(argv: readonly string[], deps: RunDeps = {}): Promise<number> {
   try {
     return await runUnguarded(argv, deps);
   } catch (error) {
@@ -166,7 +179,7 @@ export async function run(argv: readonly string[], deps: ScanDeps = {}): Promise
   }
 }
 
-async function runUnguarded(argv: readonly string[], deps: ScanDeps): Promise<number> {
+async function runUnguarded(argv: readonly string[], deps: RunDeps): Promise<number> {
   let cli: CliArgs;
   try {
     cli = parseCliArgs(argv);
@@ -215,7 +228,8 @@ async function runUnguarded(argv: readonly string[], deps: ScanDeps): Promise<nu
   const browser = deps.browser ?? (await chromium.launch());
   const launchedHere = deps.browser === undefined;
   try {
-    return await scanAndReport(config, urls, browser);
+    const annotate = (deps.env ?? process.env).GITHUB_ACTIONS === 'true';
+    return await scanAndReport(config, urls, browser, annotate);
   } finally {
     if (launchedHere) {
       await browser.close();
@@ -227,6 +241,7 @@ async function scanAndReport(
   config: Config,
   urls: readonly string[],
   browser: Browser,
+  annotate: boolean,
 ): Promise<number> {
   const result = await scan(
     urls,
@@ -252,6 +267,12 @@ async function scanAndReport(
     if (formats.has('pdf')) {
       const pdf = await renderPdfReport(html, browser);
       console.log(`PDF report written to ${await writePdfReport(pdf, config.outputDir)}`);
+    }
+  }
+
+  if (annotate) {
+    for (const annotation of annotationsFor(report)) {
+      console.log(formatAnnotation(annotation));
     }
   }
 

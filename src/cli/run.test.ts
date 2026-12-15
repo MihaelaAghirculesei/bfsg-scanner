@@ -25,8 +25,10 @@ afterAll(async () => {
 });
 
 // Every run() here shares the one browser above; run() forwards it to
-// scan() and never closes an injected browser.
-const runCli = (argv: readonly string[]): Promise<number> => run(argv, { browser });
+// scan() and never closes an injected browser. An empty env keeps the
+// host's GITHUB_ACTIONS out, so the output is the same locally and in CI.
+const runCli = (argv: readonly string[], env: Record<string, string> = {}): Promise<number> =>
+  run(argv, { browser, env });
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'bfsg-cli-test-'));
@@ -111,6 +113,24 @@ describe('run', () => {
     const out = consoleOutput();
     expect(out).toContain('WCAG 2.1 SC breached: 1.4.3');
     expect(out).toContain('EN 301 549 clauses breached: 9.1.4.3');
+  }, 30_000);
+
+  it('prints GitHub Actions annotations when GITHUB_ACTIONS is true', async () => {
+    const path = writeConfig(`${server.url}/contrast.html`, 'failOn: serious\n');
+
+    await runCli(['--config', path], { GITHUB_ACTIONS: 'true' });
+
+    expect(consoleOutput()).toMatch(
+      /^::error title=bfsg-scanner%3A color-contrast \(serious\)::.*WCAG 2\.1 SC 1\.4\.3/m,
+    );
+  }, 30_000);
+
+  it('prints no annotations outside GitHub Actions', async () => {
+    const path = writeConfig(`${server.url}/contrast.html`, 'failOn: serious\n');
+
+    await runCli(['--config', path]);
+
+    expect(consoleOutput()).not.toContain('::error');
   }, 30_000);
 
   it('does not print a breached-clauses line for a clean scan', async () => {
