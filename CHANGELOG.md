@@ -6,6 +6,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- GitHub Actions annotations: when `GITHUB_ACTIONS` is `true`, each violated
+  rule is printed as an annotation (error at or above `--fail-on`, warning
+  below), with its WCAG and EN 301 549 clauses and example pages, and so is
+  each page that could not be scanned. Shown on the run summary and in the
+  pull request's checks. Exit codes and reports are unchanged. See ADR 0014.
+
 ### Changed
 
 - Dependency bump: `playwright` 1.65.1 → 1.66.0. Dev: `@biomejs/biome` 2.6.9 →

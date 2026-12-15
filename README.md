@@ -223,6 +223,14 @@ accessibility. A GitHub Actions step:
 `--fail-on serious` fails the step on any `serious` or `critical` finding;
 `if: always()` keeps the report even on a failing run.
 
+In GitHub Actions the scanner also prints its findings as
+[annotations](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message):
+one per violated rule, with its WCAG and EN 301 549 clauses and example
+pages, on the run's summary page and in the pull request's checks. Rules at
+or above `--fail-on` are errors, the rest warnings. Nothing to configure: it
+turns on when `GITHUB_ACTIONS` is `true`. GitHub shows 10 annotations per
+level, most severe first; the report has the full list.
+
 ## How the clause mapping works
 
 axe-core's rule metadata already carries the mapping: a rule tagged
@@ -247,7 +255,6 @@ Deliberate omissions for now, not oversights:
 - a baseline and run-to-run diff
 - scanning behind authentication
 - multi-site batch runs
-- GitHub Actions `::error::` annotations
 
 ## Design decisions
 
