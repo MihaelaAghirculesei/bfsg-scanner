@@ -155,13 +155,6 @@ function resolveConfig(cli: CliArgs): Config {
   return parseConfig({ ...fromFile, ...cli.overrides }, 'command-line arguments');
 }
 
-/**
- * Anything that escapes the handled paths — Chromium not installed, an
- * unwritable output directory — ends here as exit code 4. Left to crash, it
- * would surface as Node's default exit code 1, which the contract reserves
- * for "violations found": a CI log would read a broken runner as an
- * inaccessible site.
- */
 export interface RunDeps extends ScanDeps {
   /**
    * The environment to read `GITHUB_ACTIONS` from. Defaults to
@@ -170,6 +163,13 @@ export interface RunDeps extends ScanDeps {
   readonly env?: Readonly<Record<string, string | undefined>>;
 }
 
+/**
+ * Anything that escapes the handled paths — Chromium not installed, an
+ * unwritable output directory — ends here as exit code 4. Left to crash, it
+ * would surface as Node's default exit code 1, which the contract reserves
+ * for "violations found": a CI log would read a broken runner as an
+ * inaccessible site.
+ */
 export async function run(argv: readonly string[], deps: RunDeps = {}): Promise<number> {
   try {
     return await runUnguarded(argv, deps);
@@ -216,8 +216,15 @@ async function runUnguarded(argv: readonly string[], deps: RunDeps): Promise<num
     ...(config.sitemapOrigin !== undefined ? { sitemapOrigin: config.sitemapOrigin } : {}),
     onWarning: (message) => console.warn(message),
   });
+  const annotate = (deps.env ?? process.env).GITHUB_ACTIONS === 'true';
   if (urls.length === 0) {
-    console.error(`No scannable pages discovered for ${config.baseUrl}`);
+    const message = `No scannable pages discovered for ${config.baseUrl}`;
+    console.error(message);
+    if (annotate) {
+      console.log(
+        formatAnnotation({ level: 'error', title: 'bfsg-scanner: no pages to scan', message }),
+      );
+    }
     return 3;
   }
   console.log(`Discovered ${urls.length} page(s) to scan.`);
@@ -228,7 +235,6 @@ async function runUnguarded(argv: readonly string[], deps: RunDeps): Promise<num
   const browser = deps.browser ?? (await chromium.launch());
   const launchedHere = deps.browser === undefined;
   try {
-    const annotate = (deps.env ?? process.env).GITHUB_ACTIONS === 'true';
     return await scanAndReport(config, urls, browser, annotate);
   } finally {
     if (launchedHere) {

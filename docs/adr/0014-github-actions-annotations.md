@@ -41,7 +41,8 @@ rating, it is a `warning`. Incomplete results are left out: they are
 unconfirmed, not breaches, as in the report summary.
 
 **A page that could not be scanned is an `error`,** listed before the
-rules, because it is what makes the run exit 3.
+rules, because it is what makes the run exit 3. So is a run that discovers
+no pages at all, the other exit-3 case.
 
 **Most severe first, and a truncated list says so.** Past 10 of a level,
 the tenth slot reads "N more error(s)", so a reader never takes a cut

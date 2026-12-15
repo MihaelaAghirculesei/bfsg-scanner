@@ -218,7 +218,10 @@ describe('run', () => {
     try {
       const path = writeConfig(blockedServer.url);
 
-      await expect(runCli(['--config', path])).resolves.toBe(3);
+      await expect(runCli(['--config', path], { GITHUB_ACTIONS: 'true' })).resolves.toBe(3);
+      expect(consoleOutput()).toContain(
+        '::error title=bfsg-scanner%3A no pages to scan::No scannable pages discovered for',
+      );
     } finally {
       await blockedServer.close();
       rmSync(blockedDir, { recursive: true, force: true });
