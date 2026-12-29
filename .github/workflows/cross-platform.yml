@@ -6,18 +6,27 @@ name: Cross-platform
 # (`.nvmrc`), so a platform- or Node-version regression in the CLI or the
 # build shows up on a PR without blocking it. Promote these to required
 # checks in the branch ruleset if that ever becomes worthwhile.
+#
+# macOS on Node 22 runs weekly (or by hand) instead of on every push: hosted
+# macOS runners are scarce, and a job that never gets one is cancelled and
+# turns the run red. Pushes and PRs still cover Node 22 on Windows, and macOS
+# on the contributor version.
 
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '17 4 * * 3' # Wednesdays, 04:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: xplat-${{ github.workflow }}-${{ github.ref }}
+  # The event keeps a push to main from cancelling the weekly run.
+  group: xplat-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,6 +39,10 @@ jobs:
         os: [windows-latest, macos-latest]
         # Minimum supported (engines.node) and the contributor version (.nvmrc).
         node: ['22', '24.19.0']
+        # 'none' matches no os, so weekly and manual runs keep the full matrix.
+        exclude:
+          - os: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) && 'macos-latest' || 'none' }}
+            node: '22'
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.pw-browsers
     steps:
