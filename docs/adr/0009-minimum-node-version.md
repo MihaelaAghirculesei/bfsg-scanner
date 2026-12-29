@@ -4,7 +4,10 @@ Date: 2026-09-07
 
 ## Status
 
-Accepted
+Accepted. Amended 2026-12-29: the macOS / Node 22 leg of `cross-platform.yml`
+runs weekly and on demand instead of on every push and PR, because hosted
+macOS runners are scarce and a job that never gets one turns the run red.
+Every PR still exercises the minimum on Windows.
 
 ## Context
 
