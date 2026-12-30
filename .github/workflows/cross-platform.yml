@@ -36,12 +36,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # Intel on purpose: the arm64 pool behind macos-latest often has no runner
+        # free, and the job is then cancelled without running.
+        os: [windows-latest, macos-26-intel]
         # Minimum supported (engines.node) and the contributor version (.nvmrc).
         node: ['22', '24.19.0']
         # 'none' matches no os, so weekly and manual runs keep the full matrix.
         exclude:
-          - os: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) && 'macos-latest' || 'none' }}
+          - os: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) && 'macos-26-intel' || 'none' }}
             node: '22'
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.pw-browsers
