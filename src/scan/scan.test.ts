@@ -267,9 +267,9 @@ describe('scan', () => {
   }, 30_000);
 
   it('without settleMs, scans at load and misses content added later', async () => {
-    // axe runs as soon as `load` fires; for a tiny local page that is well
-    // inside the 700ms inject delay, so the late <img> is not yet in the DOM.
-    const server = await startLazyViolationServer(700);
+    // axe runs as soon as `load` fires. The delay only has to outlast the scan,
+    // even on a slow CI runner; the test never waits for it.
+    const server = await startLazyViolationServer(10_000);
     try {
       const result = await scan(
         [server.url],
